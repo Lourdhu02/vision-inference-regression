@@ -1,0 +1,42 @@
+name: Prior art
+description: Point to a tool, paper or write-up that already covers part of this problem
+title: "prior art: "
+labels: ["area/discovery", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The survey is in docs/discovery/prior-art.md. Each entry is checked against the source before it is added.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Link to the tool's own documentation, repository or paper.
+    validations:
+      required: true
+  - type: textarea
+    id: covers
+    attributes:
+      label: What it covers
+    validations:
+      required: true
+  - type: textarea
+    id: misses
+    attributes:
+      label: What it misses, if you know
+  - type: dropdown
+    id: basis
+    attributes:
+      label: Basis
+      options:
+        - I have used it
+        - I have read its documentation or code
+        - I have only heard of it
+    validations:
+      required: true

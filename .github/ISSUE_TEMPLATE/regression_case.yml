@@ -1,0 +1,92 @@
+name: Regression case
+description: Share a real case where the same model behaved differently on two backends
+title: "case: "
+labels: ["area/fixtures", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Real cases are the most useful evidence during discovery.
+        Do not attach model files or images yet. Link to where they are published.
+        Never share private data, credentials, employer material or weights you have no right to share.
+        Read the fixture rules in docs/discovery/regression-cases.md first.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Name, source link, file format and licence.
+      placeholder: "Model name, https://..., ONNX, Apache-2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: Task
+      options:
+        - Classification
+        - Detection
+        - Segmentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: backend_a
+    attributes:
+      label: Backend A and exact version
+      description: Include precision and any relevant settings.
+    validations:
+      required: true
+  - type: input
+    id: backend_b
+    attributes:
+      label: Backend B and exact version
+      description: Include precision and any relevant settings.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and environment
+      description: CPU, GPU or accelerator, driver versions, OS.
+    validations:
+      required: true
+  - type: textarea
+    id: conversion
+    attributes:
+      label: Conversion steps
+      description: How the model was moved from one backend to the other.
+  - type: textarea
+    id: difference
+    attributes:
+      label: What differed
+      description: Outputs, latency or resource use. Give numbers where you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: noticed
+    attributes:
+      label: How it was noticed
+  - type: dropdown
+    id: fixture_availability
+    attributes:
+      label: Fixture availability
+      options:
+        - Public and ready to share
+        - Could be made public
+        - Cannot be shared
+    validations:
+      required: true
+  - type: input
+    id: fixture_licence
+    attributes:
+      label: Fixture licence and link
+      description: Licence for the images and the model, and where they are published.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have the right to share everything I linked, and it contains no personal or private data.
+          required: true
+        - label: Any linked model file is not an untrusted pickle, or I have said so clearly.
+          required: true

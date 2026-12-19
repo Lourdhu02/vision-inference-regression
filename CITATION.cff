@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please cite it using these metadata."
+type: software
+title: "Vision Inference Regression"
+abstract: >-
+  A project in discovery that aims to detect output and performance
+  regressions when the same computer-vision model runs on different
+  deployment backends. No software has been released.
+authors:
+  - alias: Lourdhu02
+repository-code: "https://github.com/Lourdhu02/vision-inference-regression"
+license: Apache-2.0
+keywords:
+  - computer vision
+  - model deployment
+  - inference
+  - regression testing

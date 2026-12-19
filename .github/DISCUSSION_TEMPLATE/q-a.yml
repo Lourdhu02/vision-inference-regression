@@ -1,0 +1,16 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The project is in discovery and has no software yet. Check README.md and PLAN.md first.
+        Report security issues privately as described in SECURITY.md.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have already read or tried

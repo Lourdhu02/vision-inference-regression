@@ -1,0 +1,24 @@
+labels: ["area/discovery"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an idea, or tell us how you check backend changes today.
+        If you are open to a short conversation, say so below. Interview notes are anonymous; see docs/discovery/user-interviews.md.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea or experience
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Backends, hardware and model types you work with, if relevant.
+  - type: checkboxes
+    id: interview
+    attributes:
+      label: Conversation
+      options:
+        - label: I am open to a short conversation about how I check backend changes.

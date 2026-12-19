@@ -1,0 +1,47 @@
+name: Backend suggestion
+description: Suggest a deployment backend or backend pair to evaluate
+title: "backend: "
+labels: ["area/backends", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Say what you have checked yourself and what you have only read about.
+        Current candidates are in docs/discovery/backend-candidates.md.
+  - type: input
+    id: backend
+    attributes:
+      label: Backend or pair
+      placeholder: "Backend A vs Backend B"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions you have used
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+  - type: textarea
+    id: models
+    attributes:
+      label: Models you have run on it
+      description: Name, format and any conversion steps.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why compare it
+      description: What goes wrong or what you need to check when using this backend.
+    validations:
+      required: true
+  - type: dropdown
+    id: experience
+    attributes:
+      label: Basis
+      options:
+        - I use it in practice
+        - I have tried it
+        - I have only read about it
+    validations:
+      required: true
