@@ -1,6 +1,6 @@
 # Development workflow
 
-This guide defines the repository workflow. There is no code yet, so the tooling section describes what will be set up when the [first-version spec](discovery/first-version-spec.md) is accepted.
+This guide defines the repository workflow and the tooling for the prototype in `src/`. The prototype is a discovery artefact; see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Git identity
 
@@ -60,21 +60,39 @@ Once the repository is on GitHub, configure a ruleset for `main`: pull requests 
 
 Fix `main` first. If a supported release line also needs the fix, cherry-pick the reviewed commit to a branch from `release/vX.Y`, run that line's checks and open a separate backport pull request. Resolve conflicts in the backport branch and record any behaviour differences. Do not merge one release branch into another.
 
-## Checks that exist now
+## Tooling
 
-- Markdown link check: `.github/workflows/docs.yml` runs lychee in offline mode on every pull request, so broken relative links fail the check.
+Python 3.11 or later and [uv](https://docs.astral.sh/uv/). From the repository root:
 
-## Planned tooling
+| Purpose | Command |
+| --- | --- |
+| Create the environment from the lock file | `uv sync --locked` |
+| Format | `uv run ruff format .` |
+| Check formatting | `uv run ruff format --check .` |
+| Lint | `uv run ruff check .` |
+| Type check | `uv run mypy .` |
+| Tests | `uv run pytest` |
+| Build | `uv build` |
+| Run the command | `uv run vir --help` |
 
-These arrive with the accepted spec. None of them exist yet, and no gate is claimed until the command and workflow are present.
+Run format, lint, type check and tests before every commit. Tool settings live in `pyproject.toml`; mypy runs in strict mode.
 
-| Purpose | Tool | Planned command |
-| --- | --- | --- |
-| Environment and lock file | uv | `uv sync` |
-| Format | ruff | `uv run ruff format --check .` |
-| Lint | ruff | `uv run ruff check .` |
-| Type check | mypy | `uv run mypy` |
-| Tests | pytest | `uv run pytest` |
-| Build | uv | `uv build` |
+Dependencies:
 
-CI will run the same commands. When `uv.lock` is added, the `uv` ecosystem is added to `.github/dependabot.yml`.
+- Runtime: NumPy only.
+- Extras: `onnxruntime`, `tensorrt` (TensorRT and Polygraphy) and `polygraphy`. Install with `uv sync --extra <name>`. Code imports them only when a backend is created.
+- Development group `dev`: pytest, ruff and mypy.
+
+After changing dependencies, run `uv lock` and commit `uv.lock`.
+
+## Tests
+
+Tests generate every input with NumPy in temporary folders: detection scenes, D-FINE outputs in both layouts, `.npz` files, Polygraphy results files and latency samples. They include deliberate regressions (shifted boxes, dropped detections, collapsed scores, NaN outputs, slower latency). Backend packages are replaced with stand-in modules. No test downloads a model, reads a real image or needs a GPU. See [tests/README.md](../tests/README.md).
+
+Code style: no comments or docstrings in code; clear names instead.
+
+## Checks in CI
+
+- `.github/workflows/ci.yml`: when `pyproject.toml` exists, runs `uv sync --locked`, `ruff format --check`, `ruff check` and `mypy .` on Ubuntu, and `pytest` on Ubuntu, Windows and macOS with Python 3.11, 3.12 and 3.13.
+- `.github/workflows/docs.yml`: lychee in offline mode on every pull request, so broken relative links fail the check.
+- Dependabot updates GitHub Actions and the uv lock file weekly.

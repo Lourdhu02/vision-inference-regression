@@ -11,8 +11,9 @@
 | [discovery/metrics-and-tolerances.md](discovery/metrics-and-tolerances.md) | Evidence and proposals on matching, tolerances and measurement |
 | [discovery/first-version-spec.md](discovery/first-version-spec.md) | Spec template for the first version |
 | [research/](research/README.md) | Research method, evidence marks, claims check, causes of differences, community and name check |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Proposed folder and module layout, provisional |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module layout of the prototype and its dependency order |
+| [USAGE.md](USAGE.md) | Install, input formats, commands, pass and fail rules, exit codes and report |
 | [adr/](adr/README.md) | Architecture Decision Records |
-| [DEVELOPMENT.md](DEVELOPMENT.md) | Branches, worktrees, Git identity and planned tooling |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | Branches, worktrees, Git identity, tooling and tests |
 | [RELEASES.md](RELEASES.md) | Versioning, release gate and support policy |
 | [MAINTAINING.md](MAINTAINING.md) | Triage, labels, response targets and review of discovery submissions |
