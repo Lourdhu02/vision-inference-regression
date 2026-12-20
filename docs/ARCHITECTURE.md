@@ -24,7 +24,7 @@ This maps folders to the modules a first version would need if the project is bu
 | [src/vision_inference_regression/compare/](../src/vision_inference_regression/compare/detection.py) | compare | Task-level matching, pass/fail | Gap in every surveyed tool; [prior-art.md](discovery/prior-art.md#conclusion) |
 | [src/vision_inference_regression/timing/](../src/vision_inference_regression/timing/statistics.py) | timing | Warm-up, timed runs, percentiles | Polygraphy reports averages only |
 | [src/vision_inference_regression/environment/](../src/vision_inference_regression/environment/record.py) | environment | Run record | Build profile and GPU changed results in PC-01 |
-| [src/vision_inference_regression/report/](../src/vision_inference_regression/report/README.md) | report | Schema, summary, exit codes | Public contract under [RELEASES.md](RELEASES.md) |
+| [src/vision_inference_regression/report/](../src/vision_inference_regression/report/schema.py) | report | Schema, summary, exit codes | Public contract under [RELEASES.md](RELEASES.md) |
 | [src/vision_inference_regression/cli/](../src/vision_inference_regression/cli/README.md) | cli | Entry point only | |
 | [cases/](../cases/README.md) | none | Accepted case fixtures index | [regression-cases.md](discovery/regression-cases.md) |
 | [tests/](../tests/README.md) | none | Unit, integration, fixtures | [DEVELOPMENT.md](DEVELOPMENT.md) |

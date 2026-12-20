@@ -27,6 +27,11 @@ class Scene:
         boxes[index] += [dx, dy, dx, dy]
         return replace(self, boxes=boxes)
 
+    def nudged(self, index: int, fraction: float) -> "Scene":
+        width = self.boxes[index, 2] - self.boxes[index, 0]
+        height = self.boxes[index, 3] - self.boxes[index, 1]
+        return self.shifted(index, width * fraction, height * fraction)
+
     def without(self, index: int) -> "Scene":
         keep = np.arange(len(self.scores)) != index
         return replace(
