@@ -114,7 +114,9 @@ class DFineDecoder:
             np.asarray(outputs[self.names.pred_boxes]), 3, self.names.pred_boxes
         )
         if pred_boxes.shape[-1] != 4:
-            raise DecodeError(f"{self.names.pred_boxes} must end in 4 values, got {pred_boxes.shape}")
+            raise DecodeError(
+                f"{self.names.pred_boxes} must end in 4 values, got {pred_boxes.shape}"
+            )
         if logits.shape[:2] != pred_boxes.shape[:2]:
             raise DecodeError(
                 f"logits {logits.shape} and pred_boxes {pred_boxes.shape} disagree on queries"

@@ -21,7 +21,7 @@ This maps folders to the modules a first version would need if the project is bu
 | --- | --- | --- | --- |
 | [src/vision_inference_regression/runners/](../src/vision_inference_regression/runners/README.md) | runners | Run a backend or load saved outputs | Polygraphy already runs ONNX Runtime and TensorRT and saves results; [prior-art.md](discovery/prior-art.md) |
 | [src/vision_inference_regression/decoders/](../src/vision_inference_regression/decoders/dfine.py) | decoders | Raw outputs to boxes, masks, labels | Final outputs differ in ways tensor checks miss; PC-05 |
-| [src/vision_inference_regression/compare/](../src/vision_inference_regression/compare/README.md) | compare | Task-level matching, pass/fail | Gap in every surveyed tool; [prior-art.md](discovery/prior-art.md#conclusion) |
+| [src/vision_inference_regression/compare/](../src/vision_inference_regression/compare/detection.py) | compare | Task-level matching, pass/fail | Gap in every surveyed tool; [prior-art.md](discovery/prior-art.md#conclusion) |
 | [src/vision_inference_regression/timing/](../src/vision_inference_regression/timing/README.md) | timing | Warm-up, timed runs, percentiles | Polygraphy reports averages only |
 | [src/vision_inference_regression/environment/](../src/vision_inference_regression/environment/README.md) | environment | Run record | Build profile and GPU changed results in PC-01 |
 | [src/vision_inference_regression/report/](../src/vision_inference_regression/report/README.md) | report | Schema, summary, exit codes | Public contract under [RELEASES.md](RELEASES.md) |
