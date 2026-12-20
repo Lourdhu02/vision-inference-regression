@@ -44,10 +44,12 @@ build-backend = "uv_build"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["scripts/*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PT", "C4", "PTH", "RET"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["N999"]
 
 [tool.mypy]
 python_version = "3.11"
