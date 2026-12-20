@@ -1,0 +1,60 @@
+[project]
+name = "vision-inference-regression"
+version = "0.0.1"
+description = "Compare detections and latency of one vision model across two deployment backends."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Lourdhu02" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
+keywords = ["computer vision", "inference", "regression testing", "onnxruntime", "tensorrt"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+onnxruntime = ["onnxruntime>=1.20"]
+tensorrt = ["tensorrt>=10", "polygraphy>=0.49"]
+polygraphy = ["polygraphy>=0.49"]
+
+[project.scripts]
+vir = "vision_inference_regression.cli.main:main"
+
+[project.urls]
+Repository = "https://github.com/Lourdhu02/vision-inference-regression"
+Issues = "https://github.com/Lourdhu02/vision-inference-regression/issues"
+Changelog = "https://github.com/Lourdhu02/vision-inference-regression/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8", "mypy>=1.13"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["scripts/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PT", "C4", "PTH", "RET"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]
