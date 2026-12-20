@@ -1,6 +1,6 @@
 # Vision Inference Regression: plan
 
-**Status:** discovery; no implementation or release.
+**Status:** discovery; a prototype exists and is tested on synthetic outputs only; no release.
 
 ## Problem to validate
 
@@ -17,7 +17,7 @@ After research, the problem is narrower: tensor-level comparison for ONNX Runtim
 - [ ] Decide which resource metrics can be measured reliably on both backends. No public resource case found; proposal is report-only.
 - [x] Survey existing tools and document what they miss. Done 18 December 2026 in [prior-art.md](docs/discovery/prior-art.md).
 - [ ] Reproduce PC-01 on the proposed pair and record it as the first `RC-` case.
-- [ ] Prototype the detection comparison as a Polygraphy compare-function script ([ADR 0004](docs/adr/0004-reuse-polygraphy-before-building.md)).
+- [x] Prototype the detection comparison as a Polygraphy compare-function script ([ADR 0004](docs/adr/0004-reuse-polygraphy-before-building.md)). Written on 20 December 2026 as [scripts/compare-detections.py](scripts/compare-detections.py) and the `vir` command; tested on synthetic outputs only, not yet run inside Polygraphy or on real outputs.
 - [ ] Hold three interviews, starting with people from the public cases.
 - [ ] Record the outcome: build, contribute to Polygraphy, or stop.
 - [ ] Write a small first-version specification before selecting dependencies or code layout. Only if the outcome is build.
