@@ -53,8 +53,10 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PT", "C4", "PTH", "
 python_version = "3.11"
 strict = true
 files = ["src", "tests"]
+mypy_path = "tests"
 warn_unreachable = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]
 addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]
