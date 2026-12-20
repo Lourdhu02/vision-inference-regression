@@ -22,13 +22,21 @@ from vision_inference_regression.report import (
     write_markdown_report,
 )
 from vision_inference_regression.runners import (
+    BACKENDS,
     POLYGRAPHY_FORMAT,
     InputError,
+    create_backend,
     detect_format,
     load_saved_run,
+    read_inputs,
+    run_backend,
     runner_names,
 )
-from vision_inference_regression.timing import LatencySamples, read_latency_samples
+from vision_inference_regression.timing import (
+    LatencySamples,
+    TimingSettings,
+    read_latency_samples,
+)
 
 PROGRAM = "vir"
 
@@ -147,6 +155,36 @@ def _add_environment_parser(
     parser.add_argument("--output", type=Path, help="write the record to this file")
 
 
+def _add_run_parser(subparsers: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
+    defaults = TimingSettings()
+    parser = subparsers.add_parser(
+        "run",
+        help="run a model on one backend and save outputs and latency samples",
+        description="Run a model on ONNX Runtime or TensorRT. Inputs are a .npz file or a folder "
+        "of .npz files, each holding the arrays for one inference. Needs the matching extra.",
+    )
+    parser.add_argument("backend", choices=BACKENDS)
+    parser.add_argument("model", type=Path, help="ONNX model, or a TensorRT engine file")
+    parser.add_argument("inputs", type=Path, help="input .npz file or folder of .npz files")
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--provider",
+        action="append",
+        dest="providers",
+        help="ONNX Runtime execution provider; repeat in order of preference",
+    )
+    parser.add_argument("--fp16", action="store_true", help="TensorRT: allow FP16 when building")
+    parser.add_argument("--tf32", action="store_true", help="TensorRT: allow TF32 when building")
+    parser.add_argument("--warmup-count", type=_non_negative_int, default=defaults.warmup_count)
+    parser.add_argument(
+        "--warmup-seconds", type=_non_negative_float, default=defaults.warmup_seconds
+    )
+    parser.add_argument("--min-runs", type=int, default=defaults.min_runs)
+    parser.add_argument("--min-seconds", type=_non_negative_float, default=defaults.min_seconds)
+    parser.add_argument("--max-runs", type=int, default=defaults.max_runs)
+    parser.add_argument("--setting", action="append", default=[], metavar="KEY=VALUE")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=PROGRAM,
@@ -155,6 +193,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
     _add_compare_parser(subparsers)
+    _add_run_parser(subparsers)
     _add_environment_parser(subparsers)
     return parser
 
@@ -253,6 +292,33 @@ def run_compare(arguments: argparse.Namespace) -> int:
     return int(ExitCode.PASSED if result.passed else ExitCode.FAILED)
 
 
+def run_run(arguments: argparse.Namespace) -> int:
+    settings = TimingSettings(
+        warmup_count=arguments.warmup_count,
+        warmup_seconds=arguments.warmup_seconds,
+        min_runs=arguments.min_runs,
+        min_seconds=arguments.min_seconds,
+        max_runs=arguments.max_runs,
+    )
+    run_settings = parse_settings(arguments.setting)
+    inputs = read_inputs(arguments.inputs)
+    providers = tuple(arguments.providers or ("CPUExecutionProvider",))
+    backend = create_backend(
+        arguments.backend, arguments.model, providers, arguments.fp16, arguments.tf32
+    )
+    try:
+        outcome = run_backend(
+            backend, inputs, arguments.output_dir, settings, run_settings, collect_environment
+        )
+    finally:
+        backend.close()
+    print(
+        f"saved {outcome.images} outputs and {outcome.measured_runs} timed runs "
+        f"({outcome.warmup_runs} warm-up) to {outcome.output_dir}"
+    )
+    return int(ExitCode.PASSED)
+
+
 def run_environment(arguments: argparse.Namespace) -> int:
     text = json.dumps(collect_environment(parse_settings(arguments.setting)), indent=2) + "\n"
     if arguments.output is not None:
@@ -265,7 +331,7 @@ def run_environment(arguments: argparse.Namespace) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     arguments = parser.parse_args(argv)
-    handlers = {"compare": run_compare, "environment": run_environment}
+    handlers = {"compare": run_compare, "run": run_run, "environment": run_environment}
     try:
         return handlers[arguments.command](arguments)
     except (InputError, ValueError, OSError) as error:
