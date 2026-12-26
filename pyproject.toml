@@ -38,7 +38,7 @@ Changelog = "https://github.com/Lourdhu02/vision-inference-regression/blob/main/
 dev = ["pytest>=8.3", "ruff>=0.8", "mypy>=1.13"]
 
 [build-system]
-requires = ["uv_build>=0.9,<0.13"]
+requires = ["uv_build>=0.9,<0.15"]
 build-backend = "uv_build"
 
 [tool.ruff]
